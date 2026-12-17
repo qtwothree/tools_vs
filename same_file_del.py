@@ -8,7 +8,7 @@
 
 说明：
     - 默认递归搜索 a 中所有子文件夹；与 b 中任意文件同名（不含扩展名）即视为匹配。
-    - 匹配比较不区分大小写（Windows 文件系统特性）。
+    - 匹配比较区分大小写。
     - 删除前会显示待删除的文件数量，并由用户确认是否执行。
     - 删除操作不可恢复，请谨慎使用。
 """
@@ -18,12 +18,12 @@ from pathlib import Path
 
 
 def collect_stems(folder: Path, recursive: bool = True) -> dict:
-    """收集文件夹中所有文件名的主干（不含最后扩展名）-> 文件路径列表 的映射（主干小写作为键）。"""
+    """收集文件夹中所有文件名的主干（不含最后扩展名）-> 文件路径列表 的映射。"""
     pattern = "**/*" if recursive else "*"
     files = {}
     for p in folder.glob(pattern):
         if p.is_file():
-            files.setdefault(p.stem.lower(), []).append(p)
+            files.setdefault(p.stem, []).append(p)
     return files
 
 
